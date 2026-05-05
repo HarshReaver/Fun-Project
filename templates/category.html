@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<!-- ─── Page Header ───────────────────────────────────────────────── -->
+<header class="page-header" id="page-header">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/" id="breadcrumb-home">Home</a>
+        <span>›</span>
+        <span>{{ category.h1 }}</span>
+    </nav>
+    
+    <h1>{{ category.icon }} {{ category.h1 }}</h1>
+    <p class="page-desc">{{ category.description }}</p>
+    
+    <div class="count-badge">
+        <span>📋</span>
+        <span>{{ items|length }} titles found</span>
+    </div>
+</header>
+
+<!-- ─── Anime Listing ─────────────────────────────────────────────── -->
+<section class="section" id="anime-listing">
+    <div class="anime-grid">
+        {% for item in items %}
+        <article class="glass-card anime-card animate-in stagger-{{ loop.index if loop.index <= 6 else 6 }}" id="card-{{ item.id }}">
+            <div class="info">
+                <h3>{{ item.title }}</h3>
+                <div class="meta-row">
+                    <span class="meta-item">⭐ {{ item.rating }}</span>
+                    <span class="meta-item"><span class="dot"></span></span>
+                    <span class="meta-item">🕐 {{ item.duration }}h</span>
+                    <span class="meta-item"><span class="dot"></span></span>
+                    <span class="meta-item">{{ item.episodes }} eps</span>
+                    <span class="meta-item"><span class="dot"></span></span>
+                    <span class="meta-item">🎬 {{ item.studio }}</span>
+                    <span class="meta-item"><span class="dot"></span></span>
+                    <span class="roi-badge {% if item.roi_label == 'Worth Your Time' %}high{% elif item.roi_label == 'Decent' %}medium{% else %}low{% endif %}">
+                        ROI {{ item.roi_score }}
+                    </span>
+                </div>
+                <p class="synopsis">{{ item.synopsis }}</p>
+                <div class="meta-row" style="margin-top: 0.25rem;">
+                    <span class="meta-item" style="color: var(--text-muted); font-size: 0.7rem;">
+                        📅 {{ item.year }} · {{ item.roi_label }}
+                    </span>
+                </div>
+                <div class="tags">
+                    {% for tag in item.tags %}
+                    <span class="tag tag-{{ tag }}">{{ tag }}</span>
+                    {% endfor %}
+                </div>
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- ─── Related Categories (Internal Linking for SEO) ─────────────── -->
+<section class="section related-section" id="related-categories">
+    <div class="section-header">
+        <h2 class="section-title">
+            <span class="icon">🔗</span>
+            Explore More Categories
+        </h2>
+    </div>
+    <div class="category-grid">
+        {% for slug, cat in related_categories.items() %}
+        <a href="/{{ slug }}" class="glass-card category-card animate-in" id="related-{{ slug }}">
+            <span class="cat-icon">{{ cat.icon }}</span>
+            <h3>{{ cat.h1 }}</h3>
+            <p>{{ cat.description[:80] }}…</p>
+            <span class="arrow">→</span>
+        </a>
+        {% endfor %}
+    </div>
+</section>
+
+{% endblock %}

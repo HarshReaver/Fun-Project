@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://toers.example.com/sitemap.xml

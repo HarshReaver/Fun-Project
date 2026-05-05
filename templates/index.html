@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<!-- ─── Hero Section ──────────────────────────────────────────────── -->
+<section class="hero" id="hero">
+    <span class="hero-badge">🎯 Data-Driven Picks</span>
+    <h1>
+        Stop Wasting Time on<br>
+        <span class="gradient-text">Bad Anime</span>
+    </h1>
+    <p>
+        We rank anime by <strong>entertainment ROI</strong> — a score based on rating, 
+        popularity, and time investment. Find what's actually worth watching.
+    </p>
+    <div class="hero-stats">
+        <div class="hero-stat">
+            <div class="number">30+</div>
+            <div class="label">Anime Ranked</div>
+        </div>
+        <div class="hero-stat">
+            <div class="number">5</div>
+            <div class="label">Categories</div>
+        </div>
+        <div class="hero-stat">
+            <div class="number">ROI</div>
+            <div class="label">Score System</div>
+        </div>
+    </div>
+</section>
+
+<!-- ─── Browse Categories ─────────────────────────────────────────── -->
+<section class="section" id="categories-section">
+    <div class="section-header">
+        <h2 class="section-title">
+            <span class="icon">📂</span>
+            Browse Categories
+        </h2>
+    </div>
+    <div class="category-grid">
+        {% for slug, cat in categories.items() %}
+        <a href="/{{ slug }}" class="glass-card category-card animate-in stagger-{{ loop.index }}" id="cat-{{ slug }}">
+            <span class="cat-icon">{{ cat.icon }}</span>
+            <h3>{{ cat.h1 }}</h3>
+            <p>{{ cat.description[:90] }}…</p>
+            <span class="arrow">→</span>
+        </a>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- ─── Top Picks by ROI ──────────────────────────────────────────── -->
+<section class="section" id="top-picks-section">
+    <div class="section-header">
+        <h2 class="section-title">
+            <span class="icon">🏆</span>
+            Top Picks by ROI
+        </h2>
+        <a href="/anime-under-10-hours" class="section-link" id="link-see-quick">
+            See quick watches →
+        </a>
+    </div>
+    <div class="anime-grid">
+        {% for item in top_picks %}
+        <article class="glass-card anime-card animate-in stagger-{{ loop.index }}" id="card-{{ item.id }}">
+            <div class="info">
+                <h3>{{ item.title }}</h3>
+                <div class="meta-row">
+                    <span class="meta-item">⭐ {{ item.rating }}</span>
+                    <span class="meta-item"><span class="dot"></span></span>
+                    <span class="meta-item">🕐 {{ item.duration }}h</span>
+                    <span class="meta-item"><span class="dot"></span></span>
+                    <span class="meta-item">{{ item.episodes }} eps</span>
+                    <span class="meta-item"><span class="dot"></span></span>
+                    <span class="roi-badge {% if item.roi_label == 'Worth Your Time' %}high{% elif item.roi_label == 'Decent' %}medium{% else %}low{% endif %}">
+                        ROI {{ item.roi_score }}
+                    </span>
+                </div>
+                <p class="synopsis">{{ item.synopsis }}</p>
+                <div class="tags">
+                    {% for tag in item.tags[:4] %}
+                    <span class="tag tag-{{ tag }}">{{ tag }}</span>
+                    {% endfor %}
+                </div>
+            </div>
+        </article>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- ─── How ROI Works ─────────────────────────────────────────────── -->
+<section class="section" id="roi-explainer">
+    <div class="section-header">
+        <h2 class="section-title">
+            <span class="icon">📊</span>
+            How ROI Score Works
+        </h2>
+    </div>
+    <div class="category-grid">
+        <div class="glass-card category-card">
+            <span class="cat-icon">📐</span>
+            <h3>The Formula</h3>
+            <p>ROI = (Rating × Popularity) ÷ Duration. Higher score = more value per hour.</p>
+        </div>
+        <div class="glass-card category-card">
+            <span class="cat-icon">🟢</span>
+            <h3>Worth Your Time (5+)</h3>
+            <p>Exceptional entertainment value. Short, highly rated, and widely loved.</p>
+        </div>
+        <div class="glass-card category-card">
+            <span class="cat-icon">🟡</span>
+            <h3>Decent (3–5)</h3>
+            <p>Good content but longer time commitment. Great if you enjoy the genre.</p>
+        </div>
+        <div class="glass-card category-card">
+            <span class="cat-icon">🔴</span>
+            <h3>Skip (&lt;3)</h3>
+            <p>Lower return on time invested. Consider only if you're a dedicated fan.</p>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

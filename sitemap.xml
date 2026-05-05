@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://toers.example.com/</loc><priority>1.0</priority></url>
+  <url><loc>https://toers.example.com/anime-under-10-hours</loc><priority>0.8</priority></url>
+  <url><loc>https://toers.example.com/anime-under-20-hours</loc><priority>0.8</priority></url>
+  <url><loc>https://toers.example.com/no-filler-anime</loc><priority>0.8</priority></url>
+  <url><loc>https://toers.example.com/fast-paced-anime</loc><priority>0.8</priority></url>
+  <url><loc>https://toers.example.com/psychological-anime</loc><priority>0.8</priority></url>
+</urlset>

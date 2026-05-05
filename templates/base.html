@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO Meta Tags -->
+    <title>{{ title }}</title>
+    <meta name="description" content="{{ meta_description }}">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://toers.example.com{{ request.url.path }}">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="{{ title }}">
+    <meta property="og:description" content="{{ meta_description }}">
+    <meta property="og:type" content="website">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="/static/styles.css">
+    
+    <!-- Preconnect for performance -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+</head>
+<body>
+    <!-- Animated background -->
+    <div class="bg-mesh" aria-hidden="true"></div>
+    <div class="grain-overlay" aria-hidden="true"></div>
+    
+    <!-- Main content wrapper -->
+    <div class="content-wrapper">
+        
+        <!-- ─── Navigation ─────────────────────────────────────────── -->
+        <nav class="nav-main" id="main-nav">
+            <div class="nav-inner">
+                <a href="/" class="nav-logo" id="nav-logo">
+                    <span class="logo-icon">⏱</span>
+                    <span class="logo-text">TOERS</span>
+                </a>
+                
+                <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation" onclick="document.getElementById('nav-links').classList.toggle('open')">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                
+                <ul class="nav-links" id="nav-links">
+                    <li><a href="/" id="nav-home">Home</a></li>
+                    <li><a href="/anime-under-10-hours" id="nav-under10">Under 10h</a></li>
+                    <li><a href="/anime-under-20-hours" id="nav-under20">Under 20h</a></li>
+                    <li><a href="/no-filler-anime" id="nav-nofiller">No Filler</a></li>
+                    <li><a href="/fast-paced-anime" id="nav-fastpaced">Fast-Paced</a></li>
+                    <li><a href="/psychological-anime" id="nav-psych">Psychological</a></li>
+                </ul>
+            </div>
+        </nav>
+        
+        <!-- ─── Page Content ───────────────────────────────────────── -->
+        {% block content %}{% endblock %}
+        
+        <!-- ─── Footer ─────────────────────────────────────────────── -->
+        <footer class="footer">
+            <div class="footer-inner">
+                <div class="footer-brand">
+                    <a href="/" class="nav-logo">
+                        <span class="logo-icon">⏱</span>
+                        <span class="logo-text">TOERS</span>
+                    </a>
+                    <p>Time-Optimized Entertainment Recommendations. Find the best anime worth your time, ranked by data-driven ROI scores.</p>
+                </div>
+                
+                <div>
+                    <h4>Categories</h4>
+                    <ul class="footer-links">
+                        <li><a href="/anime-under-10-hours" id="footer-under10">Under 10 Hours</a></li>
+                        <li><a href="/anime-under-20-hours" id="footer-under20">Under 20 Hours</a></li>
+                        <li><a href="/no-filler-anime" id="footer-nofiller">No Filler</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4>Explore</h4>
+                    <ul class="footer-links">
+                        <li><a href="/fast-paced-anime" id="footer-fastpaced">Fast-Paced</a></li>
+                        <li><a href="/psychological-anime" id="footer-psych">Psychological</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 TOERS — Time-Optimized Entertainment Recommendation System</p>
+            </div>
+        </footer>
+    </div>
+</body>
+</html>
