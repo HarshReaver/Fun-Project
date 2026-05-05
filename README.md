@@ -47,18 +47,18 @@ User Request → HTML Frontend → FastAPI Backend → JSON Data → Rendered Pa
 
 ```
 /project
-├── main.py              # FastAPI application
-├── data.json            # Anime dataset
-├── requirements.txt     # Python dependencies
-├── templates/
-│   ├── base.html        # Base layout template
-│   ├── index.html       # Homepage
-│   └── category.html    # Category listing page
-├── static/
-│   └── styles.css       # Custom CSS styles
-├── sitemap.xml          # SEO sitemap
-├── robots.txt           # Search engine directives
-└── README.md            # This file
+├── backend/
+│   ├── main.py              # FastAPI application
+│   ├── data.json            # Anime dataset
+│   └── requirements.txt     # Python dependencies
+├── frontend/
+│   ├── templates/
+│   │   ├── base.html        # Base layout template
+│   │   ├── index.html       # Homepage
+│   │   └── category.html    # Category listing page
+│   └── static/
+│       └── styles.css       # Custom CSS styles
+└── README.md                # This file
 ```
 
 ---
@@ -87,10 +87,10 @@ venv\Scripts\activate
 source venv/bin/activate
 
 # 4. Install dependencies
-pip install -r requirements.txt
+pip install -r backend/requirements.txt
 
 # 5. Run the server
-python main.py
+python backend/main.py
 ```
 
 The server will start at **http://127.0.0.1:8000**
